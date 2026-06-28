@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Quiz de Avicultura</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:#e8f5e9;
+
+margin:0;
+
+}
+
+header{
+
+background:#2e7d32;
+
+color:white;
+
+padding:20px;
+
+text-align:center;
+
+}
+
+.container{
+
+width:90%;
+
+max-width:850px;
+
+margin:25px auto;
+
+background:white;
+
+padding:25px;
+
+border-radius:10px;
+
+box-shadow:0 0 15px rgba(0,0,0,.2);
+
+}
+
+#barra{
+
+height:20px;
+
+background:#4caf50;
+
+width:0%;
+
+border-radius:10px;
+
+transition:.5s;
+
+}
+
+.progresso{
+
+background:#ddd;
+
+height:20px;
+
+border-radius:10px;
+
+margin-bottom:20px;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+margin:8px 0;
+
+font-size:17px;
+
+background:#2e7d32;
+
+color:white;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#1b5e20;
+
+}
+
+#resultado{
+
+font-size:22px;
+
+font-weight:bold;
+
+text-align:center;
+
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>QUIZ DE AVICULTURA</h1>
+<h3>BY: Noélmo Canda</h3>
+<img src="foto1.png" alt="foto" width="250" margin:0;>
+<p>Perguntas e Respostas</p>
+
+</header>
+
+<div class="container">
+
+<h2 id="titulo"></h2>
+
+<div class="progresso">
+
+<div id="barra"></div>
+
+</div>
+
+<p>
+
+Pergunta
+
+<span id="contador"></span>
+
+</p>
+
+<h3 id="pergunta"></h3>
+
+<div id="opcoes"></div>
+
+<div id="resultado"></div>
+
+<button id="proxima" onclick="proxima()" style="display:none">
+
+Próxima Pergunta
+
+</button>
+
+</div>
+
+<script>
+const quiz = [
+
+{ p:"O que é Avicultura?", o:["Criação de aves","Criação de peixes","Criação de bovinos","Criação de cabras"], r:0 },
+
+{ p:"Qual o nome científico da galinha doméstica?", o:["Gallus domesticus","Bos taurus","Canis familiaris","Equus caballus"], r:0 },
+
+{ p:"As aves descendem principalmente de:", o:["Répteis","Peixes","Mamíferos","Insetos"], r:0 },
+
+{ p:"Qual é o principal produto da avicultura?", o:["Carne e ovos","Leite","Lã","Mel"], r:0 },
+
+{ p:"Qual raça é de postura?", o:["Leghorn","Cornish","Sussex","Plymouth Rock"], r:0 },
+
+{ p:"Qual raça é de corte?", o:["Cornish","Leghorn","Hy-Line","Dekalb"], r:0 },
+
+{ p:"O sistema extensivo caracteriza-se por:", o:["Aves soltas","Aves confinadas","Alta tecnologia","Incubação artificial"], r:0 },
+
+{ p:"O sistema intensivo é:", o:["Produção em grande escala","Criação natural","Pequena produção","Sem controle"], r:0 },
+
+{ p:"O sistema semi-intensivo combina:", o:["Livre + confinamento","Somente confinamento","Somente liberdade","Sem alimentação"], r:0 },
+
+{ p:"O bebedouro serve para:", o:["Água","Ração","Ovos","Vacina"], r:0 },
+
+{ p:"O comedouro serve para:", o:["Ração","Água","Calor","Ar"], r:0 },
+
+{ p:"O silo é usado para:", o:["Armazenar ração","Guardar ovos","Criar aves","Aquecer aves"], r:0 },
+
+{ p:"A moela faz parte do sistema:", o:["Digestivo","Respiratório","Nervoso","Circulatório"], r:0 },
+
+{ p:"O papo serve para:", o:["Armazenar alimento","Respirar","Filtrar sangue","Produzir ovos"], r:0 },
+
+{ p:"O sistema respiratório das aves possui:", o:["Sacos aéreos","Pulmões apenas","Brânquias","Fígado"], r:0 },
+
+{ p:"A função dos sacos aéreos é:", o:["Facilitar respiração e voo","Produzir sangue","Digestão","Produção de ovos"], r:0 },
+
+{ p:"A cloaca é responsável por:", o:["Saída de fezes e ovos","Respiração","Movimento","Visão"], r:0 },
+
+{ p:"O sistema reprodutor do galo possui:", o:["Testículos","Ovários","Útero","Moela"], r:0 },
+
+{ p:"O sistema reprodutor da galinha possui:", o:["Ovário e oviduto","Pulmões","Rins","Coração"], r:0 },
+
+{ p:"A incubação ocorre em:", o:["Ovo","Água","Solo","Ar"], r:0 },
+
+{ p:"A avicultura produz principalmente:", o:["Carne e ovos","Leite","Couro","Lã"], r:0 },
+
+{ p:"A biossegurança serve para:", o:["Evitar doenças","Aumentar peso da água","Criar ovos","Diminuir luz"], r:0 },
+
+{ p:"A vacinação tem como objetivo:", o:["Prevenir doenças","Engordar aves","Aumentar penas","Produzir ração"], r:0 },
+
+{ p:"A limpeza do aviário inclui:", o:["Desinfecção","Alimentação","Incubação","Pesagem"], r:0 },
+
+{ p:"A cama do aviário serve para:", o:["Conforto das aves","Alimento","Água","Vacina"], r:0 },
+
+{ p:"O ventilador serve para:", o:["Ventilação","Alimentação","Produção de ovos","Armazenar ração"], r:0 },
+
+{ p:"O nebulizador ajuda a:", o:["Reduzir temperatura","Aumentar ração","Produzir ovos","Criar pintos"], r:0 },
+
+{ p:"O aquecedor é usado para:", o:["Aquecer pintos","Arrefecer ovos","Alimentar aves","Vacinar aves"], r:0 },
+
+{ p:"O ninho serve para:", o:["Postura de ovos","Comer","Beber","Voar"], r:0 },
+
+{ p:"O termo-higrômetro mede:", o:["Temperatura e humidade","Peso","Altura","Idade"], r:0 },
+
+{ p:"As aves são:", o:["Ovíparas","Vivíparas","Hermafroditas","Aquáticas"], r:0 },
+
+{ p:"O coração das aves é:", o:["4 cavidades","2 cavidades","1 cavidade","Sem cavidade"], r:0 },
+
+{ p:"O sistema nervoso controla:", o:["Funções do corpo","Apenas respiração","Somente digestão","Apenas voo"], r:0 },
+
+{ p:"As aves possuem boa:", o:["Visão","Olfato","Paladar","Audição fraca"], r:0 },
+
+{ p:"A alimentação das aves deve conter:", o:["Proteínas e vitaminas","Apenas água","Apenas gordura","Apenas açúcar"], r:0 },
+
+{ p:"A digestão começa na:", o:["Boca","Moela","Intestino","Fígado"], r:0 },
+
+{ p:"O intestino delgado faz:", o:["Absorção de nutrientes","Produção de ovos","Respiração","Circulação"], r:0 },
+
+{ p:"O fígado produz:", o:["Bile","Sangue","Ovos","Ar"], r:0 },
+
+{ p:"O pâncreas ajuda na:", o:["Digestão","Respiração","Movimento","Visão"], r:0 },
+
+{ p:"As raças Sussex e Orpington são:", o:["Dupla aptidão","Só corte","Só postura","Selvagens"], r:0 },
+
+{ p:"Leghorn é conhecida por:", o:["Alta postura","Alta carne","Baixa produção","Agressividade"], r:0 },
+
+{ p:"Cornish é usada para:", o:["Corte","Postura","Leite","Trabalho"], r:0 },
+
+{ p:"Rhode Island Red é:", o:["Dupla aptidão","Peixe","Mamífero","Inseto"], r:0 },
+
+{ p:"A linhagem significa:", o:["Genética de aves","Tipo de solo","Tipo de ração","Tipo de água"], r:0 },
+
+{ p:"A classe em avicultura é:", o:["Grupo de raças","Tipo de ovo","Tipo de galpão","Tipo de alimento"], r:0 },
+
+{ p:"A variedade refere-se a:", o:["Plumagem e crista","Idade","Peso","Altura"], r:0 },
+
+{ p:"O objetivo da produção avícola é:", o:["Alta produtividade","Baixa produção","Sem lucro","Sem controle"], r:0 }
+
+];
+let atual=0;
+
+let pontos=0;
+
+mostrar();
+
+function mostrar(){
+
+document.getElementById("titulo").innerHTML="Tema de Avicultura";
+
+document.getElementById("contador").innerHTML=(atual+1)+" de "+quiz.length;
+
+document.getElementById("barra").style.width=((atual+1)/quiz.length*100)+"%";
+
+document.getElementById("resultado").innerHTML="";
+
+document.getElementById("proxima").style.display="none";
+
+document.getElementById("pergunta").innerHTML=quiz[atual].p;
+
+let html="";
+
+for(let i=0;i<quiz[atual].o.length;i++){
+
+html+="<button onclick='responder("+i+")'>"+quiz[atual].o[i]+"</button>";
+
+}
+
+document.getElementById("opcoes").innerHTML=html;
+
+}
+
+function responder(x){
+
+if(x==quiz[atual].r){
+
+pontos++;
+
+document.getElementById("resultado").innerHTML="✅ Resposta Correta";
+
+}else{
+
+document.getElementById("resultado").innerHTML="❌ Resposta Incorreta";
+
+}
+
+document.getElementById("proxima").style.display="block";
+
+}
+
+function proxima(){
+
+atual++;
+
+if(atual<quiz.length){
+
+mostrar();
+
+}else{
+
+document.querySelector(".container").innerHTML=
+
+"<h1>Quiz Finalizado</h1>"+
+
+"<h2>Sua Pontuação: "+pontos+" / "+quiz.length+"</h2>"+
+
+"<button onclick='location.reload()'>Jogar Novamente</button>";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
